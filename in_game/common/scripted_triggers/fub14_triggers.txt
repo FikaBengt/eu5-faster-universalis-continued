@@ -1,4 +1,6 @@
-﻿fub14_can_remove_location = {
+﻿# Adapted from Faster Universalis 1.8.2 (Conner Olsen and contributors).
+# Modified 2026-11-28 for EU5 1.4; see CREDITS.md and CHANGELOG.md. GPL-3.0.
+fub14_can_remove_location = {
 	NOT = {
 		OR = {
 			region = region:caucasus_region

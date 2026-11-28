@@ -1,4 +1,6 @@
-﻿# Unofficial adaptation of Faster Universalis 1.8.2. Original authors retain credit.
+﻿# Adapted from Faster Universalis 1.8.2 (Conner Olsen and contributors).
+# Modified 2026-11-28 for EU5 1.4; see CREDITS.md and CHANGELOG.md. GPL-3.0.
+# Unofficial adaptation of Faster Universalis 1.8.2. Original authors retain credit.
 # Native 1.4 time steps, combat, movement, construction, graphics and GUI are untouched.
 NAI = {
 	AI_PERFORMANCE_EVALUATE_MARKET_RATIO_PER_BUILDING = 0.03 # Current vanilla: 0.042; FU 1.8.2: 0.02

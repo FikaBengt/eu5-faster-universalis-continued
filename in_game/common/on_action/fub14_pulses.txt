@@ -1,4 +1,6 @@
-﻿four_yearly_country_pulse = {
+﻿# Adapted from Faster Universalis 1.8.2 (Conner Olsen and contributors).
+# Modified 2026-11-28 for EU5 1.4; see CREDITS.md and CHANGELOG.md. GPL-3.0.
+four_yearly_country_pulse = {
 	on_actions = { fub14_character_culling }
 }
 

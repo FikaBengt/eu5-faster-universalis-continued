@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#102d43"/><stop offset="1" stop-color="#07131e"/></linearGradient><radialGradient id="glow"><stop stop-color="#376b80" stop-opacity=".55"/><stop offset="1" stop-color="#102434" stop-opacity="0"/></radialGradient></defs>
+<rect width="1024" height="1024" fill="url(#bg)"/><circle cx="512" cy="370" r="490" fill="url(#glow)"/>
+<rect x="34" y="34" width="956" height="956" rx="25" fill="none" stroke="#bca677" stroke-width="3"/><rect x="48" y="48" width="928" height="928" rx="18" fill="none" stroke="#bca677" stroke-opacity=".35"/>
+<g stroke="#6e9bad" fill="none" opacity=".23"><circle cx="512" cy="350" r="248" stroke-width="2"/><circle cx="512" cy="350" r="202"/><ellipse cx="512" cy="350" rx="106" ry="248"/><ellipse cx="512" cy="350" rx="248" ry="100"/><path d="M264 350H760 M512 102V598"/></g>
+<g stroke="#d7bd85" stroke-width="5" fill="none" stroke-linecap="round"><path d="M512 113l10 24-10 24-10-24z" fill="#d7bd85"/><path d="M512 539l10 24-10 24-10-24z" fill="#d7bd85"/></g>
+<g fill="#d7bd85"><path d="M296 275h112l113 75-113 75H296l113-75z"/><path d="M467 275h112l113 75-113 75H467l113-75z"/></g>
+<g fill="#e9ddc0" text-anchor="middle" font-family="DejaVu Sans, sans-serif"><text x="512" y="95" font-size="25" letter-spacing="6">EU5 · PERFORMANCE MOD</text><text x="512" y="660" font-size="87" font-weight="bold" letter-spacing="1">FASTER</text><text x="512" y="748" font-size="83" font-weight="bold">UNIVERSALIS</text><text x="512" y="804" font-size="31" letter-spacing="2">COMMUNITY CONTINUATION</text></g>
+<path d="M177 835H847" stroke="#bca677" stroke-width="2"/><rect x="339" y="865" width="346" height="79" rx="12" fill="#d7bd85"/><text x="512" y="919" fill="#102434" font-family="DejaVu Sans, sans-serif" font-size="44" text-anchor="middle" font-weight="bold">EU5 1.4</text>
+</svg>

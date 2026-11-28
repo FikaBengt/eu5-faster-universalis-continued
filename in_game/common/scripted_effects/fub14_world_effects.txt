@@ -1,4 +1,6 @@
-﻿fub14_europe_centric_effect = {
+﻿# Adapted from Faster Universalis 1.8.2 (Conner Olsen and contributors).
+# Modified 2026-11-28 for EU5 1.4; see CREDITS.md and CHANGELOG.md. GPL-3.0.
+fub14_europe_centric_effect = {
 	sub_continent:east_asia = { fub14_remove_sub_continent = yes }
 	sub_continent:south_asia = { fub14_remove_sub_continent = yes }
 	sub_continent:south_east_asia = { fub14_remove_sub_continent = yes }
