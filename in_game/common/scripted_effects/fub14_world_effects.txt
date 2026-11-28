@@ -1,0 +1,84 @@
+﻿fub14_europe_centric_effect = {
+	sub_continent:east_asia = { fub14_remove_sub_continent = yes }
+	sub_continent:south_asia = { fub14_remove_sub_continent = yes }
+	sub_continent:south_east_asia = { fub14_remove_sub_continent = yes }
+	sub_continent:australasia = { fub14_remove_sub_continent = yes }
+	sub_continent:pacific_islands = { fub14_remove_sub_continent = yes }
+	sub_continent:south_america = { fub14_remove_sub_continent = yes }
+	set_global_variable = fub14_europe_pruning_applied
+}
+
+fub14_remove_sub_continent = {
+	every_location_in_sub_continent = {
+		limit = {
+			is_land = yes
+		}
+		fub14_remove_location = yes
+	}
+}
+
+fub14_remove_location = {
+	if = {
+		limit = {
+			fub14_can_remove_location = yes
+		}
+		fub14_strip_location = yes
+	}
+}
+
+fub14_strip_location = {
+	every_unit_in_location = {
+		destroy_unit = yes
+	}
+	every_buildings_in_location = {
+		change_building_level = -100
+	}
+	if = {
+		limit = {
+			has_owner = yes
+		}
+		owner = {
+			abandon_location = prev
+		}
+	}
+}
+
+fub14_cull_characters = {
+	set_variable = { name = fub14_to_cull value = 0 }
+	every_character = {
+		limit = { is_adult = yes }
+		prev = { change_variable = { name = fub14_to_cull add = 1 } }
+	}
+	change_variable = { name = fub14_to_cull subtract = global_var:fub14__max_characters_per_nation }
+
+	if = {
+		limit = { var:fub14_to_cull > 0 }
+		ordered_character = {
+			order_by = {
+				value = total_abilities
+				multiply = -1
+			}
+			max = var:fub14_to_cull
+			check_range_bounds = no
+			limit = { fub14_is_protected_character = no }
+			kill_character = this
+		}
+	}
+	remove_variable = fub14_to_cull
+}
+
+fub14_apply_meritocracy_spread = {
+	every_country = {
+		every_owned_location = {
+			limit = {
+				any_neighbor_location = {
+					OR = {
+						sub_continent = sub_continent:east_asia
+						sub_continent = sub_continent:south_asia
+					}
+				}
+			}
+			change_institution_progress = { type = institution:meritocracy value = 100 }
+		}
+	}
+}

@@ -1,0 +1,6 @@
+﻿fub14_initialize_limit = {
+    if = {
+        limit = { NOT = { has_global_variable = fub14__max_characters_per_nation } }
+        set_global_variable = { name = fub14__max_characters_per_nation value = 200 }
+    }
+}

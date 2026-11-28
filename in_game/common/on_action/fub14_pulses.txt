@@ -1,0 +1,29 @@
+﻿four_yearly_country_pulse = {
+	on_actions = { fub14_character_culling }
+}
+
+yearly_country_pulse = {
+	on_actions = { fub14_meritocracy_spread }
+}
+
+fub14_meritocracy_spread = {
+	trigger = {
+		has_global_variable = fub14_europe_pruning_applied
+		NOT = { has_global_variable = fub14_meritocracy_spread_done }
+		current_year >= 1390
+	}
+	effect = {
+		set_global_variable = fub14_meritocracy_spread_done
+		fub14_apply_meritocracy_spread = yes
+	}
+}
+
+fub14_character_culling = {
+	trigger = {
+		has_global_variable = fub14__character_culling_setting
+		has_global_variable = fub14__max_characters_per_nation
+	}
+	effect = {
+		fub14_cull_characters = yes
+	}
+}

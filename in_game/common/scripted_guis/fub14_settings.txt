@@ -1,0 +1,78 @@
+﻿# Standalone settings; country root supplied by GUI. Host-only in UI.
+fub14_initialize_settings = {
+    scope = country
+    effect = {
+        if = {
+            limit = { NOT = { has_global_variable = fub14__max_characters_per_nation } }
+            set_global_variable = { name = fub14__max_characters_per_nation value = 200 }
+        }
+    }
+}
+fub14_culling_is_on = {
+    scope = country
+    is_valid = { has_global_variable = fub14__character_culling_setting }
+}
+fub14_toggle_culling = {
+    scope = country
+    effect = {
+        fub14_initialize_limit = yes
+        if = {
+            limit = { has_global_variable = fub14__character_culling_setting }
+            remove_global_variable = fub14__character_culling_setting
+        }
+        else = { set_global_variable = { name = fub14__character_culling_setting value = yes } }
+    }
+}
+fub14_increase_limit = {
+    scope = country
+    effect = {
+        fub14_initialize_limit = yes
+        if = {
+            limit = { global_var:fub14__max_characters_per_nation < 300 }
+            change_global_variable = { name = fub14__max_characters_per_nation add = 10 }
+        }
+    }
+}
+fub14_decrease_limit = {
+    scope = country
+    effect = {
+        fub14_initialize_limit = yes
+        if = {
+            limit = { global_var:fub14__max_characters_per_nation > 10 }
+            change_global_variable = { name = fub14__max_characters_per_nation subtract = 10 }
+        }
+    }
+}
+fub14_prune_applied = {
+    scope = country
+    is_valid = { has_global_variable = fub14_europe_pruning_applied }
+}
+fub14_prune_blocked = {
+    scope = country
+    is_valid = { has_global_variable = fub14_prune_blocked }
+}
+fub14_apply_europe = {
+    scope = country
+    is_valid = { NOT = { has_global_variable = fub14_europe_pruning_applied } }
+    effect = {
+        if = {
+            limit = { NOT = { has_global_variable = fub14_europe_pruning_applied } }
+            if = {
+                limit = {
+                    any_country = {
+                        is_ai = no
+                        any_owned_location = { fub14_is_pruning_target = yes }
+                    }
+                }
+                set_global_variable = { name = fub14_prune_blocked value = yes }
+            }
+            else = {
+                if = {
+                    limit = { has_global_variable = fub14_prune_blocked }
+                    remove_global_variable = fub14_prune_blocked
+                }
+                fub14_europe_centric_effect = yes
+            }
+        }
+    }
+}

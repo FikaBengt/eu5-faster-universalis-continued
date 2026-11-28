@@ -1,0 +1,18 @@
+﻿# Unofficial adaptation of Faster Universalis 1.8.2. Original authors retain credit.
+# Native 1.4 time steps, combat, movement, construction, graphics and GUI are untouched.
+NAI = {
+	AI_PERFORMANCE_EVALUATE_MARKET_RATIO_PER_BUILDING = 0.03 # Current vanilla: 0.042; FU 1.8.2: 0.02
+	AI_PERFORMANCE_EVALUATE_MARKET_MINIMUM_PER_BUILDING = 15 # Current vanilla: 20; FU 1.8.2: 10
+	AI_PERFORMANCE_EVALUATE_CITY_UPGRADES_MINIMUM = 15 # Current vanilla: 20; FU 1.8.2: 10
+	AI_CONSTRUCTION_QUEUE_PARALLEL_CHECK_MAX = 45 # Current vanilla: 60; FU 1.8.2: 30
+	AI_CONSTRUCTION_QUEUE_PARALLEL_BUILD_MAX = 22 # Current vanilla: 30; FU 1.8.2: 15
+	AI_PERFORMANCE_UTILITY_LOCATIONS_TO_SAMPLE = 15 # Current vanilla: 20; FU 1.8.2: 10
+	AI_PERFORMANCE_CABINET_ACTION_LOCATION_SAMPLE_SIZE = 15 # Current vanilla: 20; FU 1.8.2: 10
+	AI_PERFORMANCE_CABINET_ACTION_PROVINCE_SAMPLE_SIZE = 4 # Current vanilla: 5; FU 1.8.2: 2
+	AI_NUM_EXPANSION_TARGETS = 15 # Current vanilla: 20; FU 1.8.2: 10
+}
+
+NPortrait = {
+	MAX_PORTRAIT_GENERATION_DEPTH = 6 # Current vanilla: 8; FU 1.8.2: 4
+	WEIGHT_UPDATE_YEAR_INTERVAL = 4 # Current vanilla: 3; FU 1.8.2: 6
+}

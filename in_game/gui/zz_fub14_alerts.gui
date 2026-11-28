@@ -1,0 +1,67 @@
+﻿# Wrap the 1.4 vanilla alert layout without replacing its source file.
+# Like other custom alert providers this overrides the shared alert_manager type.
+types "FUB14AlertTypes" {
+    type alert_manager = hbox {
+        name = fub14_alert_manager
+        visible = "[Not(IsLobbyOpen)]"
+        minimumsize = { -1 90 }
+        maximumsize = { -1 90 }
+        spacing = 2
+
+        widget = {
+            datacontext = "[GetPlayer]"
+            visible = "[And3(Country.IsValid, Not(IsLobbyOpen), Not(GameIsMultiplayer))]"
+            size = { 45 90 }
+            button = {
+                name = "fub14_alert_button"
+                using = blue_alert
+                parentanchor = top|hcenter
+                widgetanchor = top|hcenter
+                size = { 45 70 }
+                text_single = {
+                    parentanchor = center
+                    widgetanchor = center
+                    size = { 40 35 }
+                    text = "fub14_alert_label"
+                    fontsize = 19
+                    align = center
+                    alwaystransparent = yes
+                }
+                action_tooltip = {
+                    click_type = left
+                    visible = "[Not(GetVariableSystem.HasValue('fub14_window_open', '1'))]"
+                    title = "fub14_open"
+                    using = snd_UI_alert_openAndCycle
+                    on_action = "[GetScriptedGui('fub14_initialize_settings').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                    on_action = "[GetVariableSystem.Clear('fub14_confirm_prune')]"
+                    on_action = "[GetVariableSystem.Set('fub14_window_open', '1')]"
+                }
+                action_tooltip = {
+                    click_type = left
+                    visible = "[GetVariableSystem.HasValue('fub14_window_open', '1')]"
+                    title = "fub14_close"
+                    on_action = "[GetVariableSystem.Set('fub14_window_open', '0')]"
+                    on_action = "[GetVariableSystem.Clear('fub14_confirm_prune')]"
+                }
+                tooltipwidget = { BasicFunctionalTooltip = {} }
+            }
+        }
+        fub14_vanilla_alert_manager = {}
+    }
+	type fub14_vanilla_alert_manager = alerts_layout {
+		layoutpolicy_horizontal = expanding
+		name = "alert_manager"
+		visible = "[Not(IsLobbyOpen)]"
+		ignoreinvisible = yes
+		allow_outside = yes
+		spacing = -2
+		scissor = yes
+		distance = 10
+		speed = 150
+
+		righttoleft = no #left side
+		bottomtotop = no #right side
+
+		datacontext = "[InGameTopbar.AccessAlertManager]"
+	}
+}

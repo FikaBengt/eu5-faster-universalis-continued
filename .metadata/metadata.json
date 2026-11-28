@@ -1,0 +1,14 @@
+﻿{
+  "name": "Faster Universalis 1.4 - Balanced (Standalone)",
+  "id": "faster.universalis.port.balanced",
+  "version": "0.4.1",
+  "game_id": "eu5",
+  "supported_game_version": "1.4.*",
+  "short_description": "Balanced performance tuning, optional Europe-centric pruning and character culling, with standalone settings.",
+  "tags": [
+    "Utilities",
+    "Performance"
+  ],
+  "relationships": [],
+  "game_custom_data": {}
+}

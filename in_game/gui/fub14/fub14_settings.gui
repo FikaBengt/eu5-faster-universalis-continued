@@ -1,0 +1,98 @@
+﻿window = {
+    name = "fub14_window"
+    layer = top
+    alwaystransparent = no
+    filter_mouse = all
+    resizable = no
+    parentanchor = center
+    widgetanchor = center
+    size = { 540 440 }
+    position = { 0 -60 }
+    movable = yes
+    using = bg_window_default_alt
+    datacontext = "[GetPlayer]"
+    visible = "[And(And3(Country.IsValid, Not(IsLobbyOpen), Not(GameIsMultiplayer)), GetVariableSystem.HasValue('fub14_window_open', '1'))]"
+    vbox = {
+        using = window_margin_alt
+        spacing = 8
+        window_header_alt = {
+            blockoverride "header_text" { text = "fub14_title" }
+        }
+        text_multi = { size = { 480 48 } text = "fub14_culling_info" fontsize = 15 }
+        button_regular = {
+    size = { 480 35 }
+    text = "fub14_culling_on"
+    onclick = "[GetScriptedGui('fub14_toggle_culling').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+    visible = "[GetScriptedGui('fub14_culling_is_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+}
+        button_regular = {
+    size = { 480 35 }
+    text = "fub14_culling_off"
+    onclick = "[GetScriptedGui('fub14_toggle_culling').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+    visible = "[Not(GetScriptedGui('fub14_culling_is_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+}
+        hbox = {
+            spacing = 10
+            button_regular = {
+    size = { 65 34 }
+    text = "fub14_minus"
+    onclick = "[GetScriptedGui('fub14_decrease_limit').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+    
+}
+            text_single = { size = { 300 34 } text = "fub14_limit_value" align = center fontsize = 15 }
+            button_regular = {
+    size = { 65 34 }
+    text = "fub14_plus"
+    onclick = "[GetScriptedGui('fub14_increase_limit').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+    
+}
+        }
+        text_multi = { size = { 480 60 } text = "fub14_europe_info" fontsize = 14 }
+        button_regular = {
+    size = { 480 35 }
+    text = "fub14_arm_prune"
+    onclick = "[GetVariableSystem.Set('fub14_confirm_prune', '1')]"
+    visible = "[And(Not(GetScriptedGui('fub14_prune_applied').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)), Not(GetVariableSystem.Exists('fub14_confirm_prune')))]"
+}
+        hbox = {
+            visible = "[And(GetVariableSystem.Exists('fub14_confirm_prune'), Not(GetScriptedGui('fub14_prune_applied').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
+            spacing = 8
+            button_regular = {
+    size = { 295 35 }
+    text = "fub14_confirm"
+    onclick = "[GetScriptedGui('fub14_apply_europe').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+    onclick = "[GetVariableSystem.Clear('fub14_confirm_prune')]"
+}
+            button_regular = {
+    size = { 170 35 }
+    text = "fub14_cancel"
+    onclick = "[GetVariableSystem.Clear('fub14_confirm_prune')]"
+    
+}
+        }
+        text_single = { size = { 480 30 } text = "fub14_applied" visible = "[GetScriptedGui('fub14_prune_applied').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+        text_multi = { size = { 480 40 } text = "fub14_blocked" visible = "[GetScriptedGui('fub14_prune_blocked').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+        button_regular = {
+    size = { 480 35 }
+    text = "fub14_close"
+    action_tooltip = {
+        click_type = left
+        title = "CLOSE"
+        on_action = "[GetVariableSystem.Set('fub14_window_open', '0')]"
+        on_action = "[GetVariableSystem.Clear('fub14_confirm_prune')]"
+    }
+}
+    }
+    widget = {
+        parentanchor = right
+        position = { -5 5 }
+        size = { 40 40 }
+        ui_direction_button_holder_right = {}
+        button_close_alt = {
+            blockoverride "close_on_action" {
+                on_action = "[GetVariableSystem.Set('fub14_window_open', '0')]"
+                on_action = "[GetVariableSystem.Clear('fub14_confirm_prune')]"
+            }
+        }
+    }
+}
