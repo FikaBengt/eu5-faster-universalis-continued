@@ -2,10 +2,8 @@
 fub14_initialize_settings = {
     scope = country
     effect = {
-        if = {
-            limit = { NOT = { has_global_variable = fub14__max_characters_per_nation } }
-            set_global_variable = { name = fub14__max_characters_per_nation value = 200 }
-        }
+        fub14_initialize_culling_settings = yes
+        fub14_initialize_culling_stats = yes
     }
 }
 fub14_culling_is_on = {
@@ -74,5 +72,61 @@ fub14_apply_europe = {
                 fub14_europe_centric_effect = yes
             }
         }
+    }
+}
+
+# Cycle 1 -> 2 -> 4 -> 8 -> 1. Default remains four years.
+fub14_cycle_interval = {
+    scope = country
+    effect = {
+        fub14_initialize_culling_settings = yes
+        if = {
+            limit = { global_var:fub14_cull_interval = 1 }
+            set_global_variable = { name = fub14_cull_interval value = 2 }
+        }
+        else_if = {
+            limit = { global_var:fub14_cull_interval = 2 }
+            set_global_variable = { name = fub14_cull_interval value = 4 }
+        }
+        else_if = {
+            limit = { global_var:fub14_cull_interval = 4 }
+            set_global_variable = { name = fub14_cull_interval value = 8 }
+        }
+        else = { set_global_variable = { name = fub14_cull_interval value = 1 } }
+    }
+}
+fub14_stats_started = {
+    scope = country
+    is_valid = {
+        has_global_variable = fub14_cull_latest_year
+        global_var:fub14_cull_latest_year > 0
+    }
+}
+fub14_protect_player_is_on = {
+    scope = country
+    is_valid = { has_global_variable = fub14_protect_player }
+}
+fub14_toggle_protect_player = {
+    scope = country
+    effect = {
+        if = {
+            limit = { has_global_variable = fub14_protect_player }
+            remove_global_variable = fub14_protect_player
+        }
+        else = { set_global_variable = { name = fub14_protect_player value = yes } }
+    }
+}
+fub14_protect_dynasty_is_on = {
+    scope = country
+    is_valid = { has_global_variable = fub14_protect_dynasty }
+}
+fub14_toggle_protect_dynasty = {
+    scope = country
+    effect = {
+        if = {
+            limit = { has_global_variable = fub14_protect_dynasty }
+            remove_global_variable = fub14_protect_dynasty
+        }
+        else = { set_global_variable = { name = fub14_protect_dynasty value = yes } }
     }
 }

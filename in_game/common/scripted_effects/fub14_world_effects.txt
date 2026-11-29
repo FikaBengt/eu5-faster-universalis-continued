@@ -1,5 +1,5 @@
 ﻿# Adapted from Faster Universalis 1.8.2 (Conner Olsen and contributors).
-# Modified 2026-11-28 for EU5 1.4; see CREDITS.md and CHANGELOG.md. GPL-3.0.
+# Modified 2026-11-28 and 2026-11-29 for EU5 1.4; see CREDITS.md and CHANGELOG.md. GPL-3.0.
 fub14_europe_centric_effect = {
 	sub_continent:east_asia = { fub14_remove_sub_continent = yes }
 	sub_continent:south_asia = { fub14_remove_sub_continent = yes }
@@ -48,7 +48,7 @@ fub14_strip_location = {
 fub14_cull_characters = {
 	set_variable = { name = fub14_to_cull value = 0 }
 	every_character = {
-		limit = { is_adult = yes }
+		limit = { is_adult = yes is_alive = yes }
 		prev = { change_variable = { name = fub14_to_cull add = 1 } }
 	}
 	change_variable = { name = fub14_to_cull subtract = global_var:fub14__max_characters_per_nation }
@@ -62,8 +62,22 @@ fub14_cull_characters = {
 			}
 			max = var:fub14_to_cull
 			check_range_bounds = no
-			limit = { fub14_is_protected_character = no }
-			kill_character = this
+			limit = {
+                is_alive = yes
+                fub14_is_protected_character = no
+                # Only test dynasty equality when both sides have one.
+                trigger_if = {
+                    limit = {
+                        has_global_variable = fub14_protect_dynasty
+                        has_dynasty = yes
+                        prev = { ruler ?= { has_dynasty = yes } }
+                    }
+                    dynasty != prev.ruler.dynasty
+                }
+            }
+            # Count selected targets before the kill effect invalidates the character scope.
+            prev = { change_variable = { name = fub14_cull_pass_count add = 1 } }
+            kill_character = this
 		}
 	}
 	remove_variable = fub14_to_cull

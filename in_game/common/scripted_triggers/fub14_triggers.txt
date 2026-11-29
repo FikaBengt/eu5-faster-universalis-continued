@@ -1,5 +1,5 @@
 ﻿# Adapted from Faster Universalis 1.8.2 (Conner Olsen and contributors).
-# Modified 2026-11-28 for EU5 1.4; see CREDITS.md and CHANGELOG.md. GPL-3.0.
+# Modified 2026-11-28 and 2026-11-29 for EU5 1.4; see CREDITS.md and CHANGELOG.md. GPL-3.0.
 fub14_can_remove_location = {
 	NOT = {
 		OR = {
@@ -36,5 +36,20 @@ fub14_is_pruning_target = {
         sub_continent = sub_continent:australasia
         sub_continent = sub_continent:pacific_islands
         sub_continent = sub_continent:south_america
+    }
+}
+
+# Country scope. No character iteration until the chosen native pulse runs.
+fub14_can_run_culling = {
+    has_global_variable = fub14__character_culling_setting
+    has_global_variable = fub14__max_characters_per_nation
+    OR = {
+        NOT = { has_global_variable = fub14_protect_player }
+        is_ai = yes
+    }
+    # Changing interval must not run a country twice in the same calendar year.
+    trigger_if = {
+        limit = { has_variable = fub14_last_cull_year }
+        var:fub14_last_cull_year < current_year
     }
 }

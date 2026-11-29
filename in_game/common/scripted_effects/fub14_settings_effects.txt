@@ -4,3 +4,47 @@
         set_global_variable = { name = fub14__max_characters_per_nation value = 200 }
     }
 }
+
+# Initialize missing keys only; existing saves keep their preferences.
+fub14_initialize_culling_settings = {
+    fub14_initialize_limit = yes
+    if = {
+        limit = { NOT = { has_global_variable = fub14_cull_interval } }
+        set_global_variable = { name = fub14_cull_interval value = 4 }
+    }
+}
+
+fub14_initialize_culling_stats = {
+    if = {
+        limit = { NOT = { has_global_variable = fub14_cull_total } }
+        set_global_variable = { name = fub14_cull_total value = 0 }
+    }
+    if = {
+        limit = { NOT = { has_global_variable = fub14_cull_year_count } }
+        set_global_variable = { name = fub14_cull_year_count value = 0 }
+    }
+    if = {
+        limit = { NOT = { has_global_variable = fub14_cull_latest_year } }
+        set_global_variable = { name = fub14_cull_latest_year value = 0 }
+    }
+}
+
+# Country scope. Roll up once per country, not once per character.
+fub14_run_culling_pass = {
+    fub14_initialize_culling_stats = yes
+    if = {
+        limit = { global_var:fub14_cull_latest_year < current_year }
+        set_global_variable = { name = fub14_cull_latest_year value = current_year }
+        set_global_variable = { name = fub14_cull_year_count value = 0 }
+    }
+    set_variable = { name = fub14_cull_pass_count value = 0 }
+    fub14_cull_characters = yes
+    if = {
+        limit = { var:fub14_cull_pass_count > 0 }
+        change_global_variable = { name = fub14_cull_total add = var:fub14_cull_pass_count }
+        change_global_variable = { name = fub14_cull_year_count add = var:fub14_cull_pass_count }
+    }
+    remove_variable = fub14_cull_pass_count
+    set_variable = { name = fub14_last_cull_year value = current_year }
+    set_variable = { name = fub14_next_eight_year value = { value = current_year add = 8 } }
+}

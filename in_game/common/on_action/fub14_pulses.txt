@@ -1,11 +1,13 @@
 ﻿# Adapted from Faster Universalis 1.8.2 (Conner Olsen and contributors).
-# Modified 2026-11-28 for EU5 1.4; see CREDITS.md and CHANGELOG.md. GPL-3.0.
+# Modified 2026-11-28 and 2026-11-29 for EU5 1.4; see CREDITS.md and CHANGELOG.md. GPL-3.0.
 four_yearly_country_pulse = {
-	on_actions = { fub14_character_culling }
+    on_actions = { fub14_character_culling }
 }
-
+biyearly_country_pulse = {
+    on_actions = { fub14_character_culling_two_years }
+}
 yearly_country_pulse = {
-	on_actions = { fub14_meritocracy_spread }
+    on_actions = { fub14_meritocracy_spread fub14_character_culling_one_year }
 }
 
 fub14_meritocracy_spread = {
@@ -20,12 +22,46 @@ fub14_meritocracy_spread = {
 	}
 }
 
+# Keep the existing four-year action name for compatibility with earlier versions.
 fub14_character_culling = {
-	trigger = {
-		has_global_variable = fub14__character_culling_setting
-		has_global_variable = fub14__max_characters_per_nation
-	}
-	effect = {
-		fub14_cull_characters = yes
-	}
+    trigger = {
+        fub14_can_run_culling = yes
+        trigger_if = {
+            limit = { has_global_variable = fub14_cull_interval }
+            OR = {
+                global_var:fub14_cull_interval = 4
+                AND = {
+                    global_var:fub14_cull_interval = 8
+                    trigger_if = {
+                        limit = { has_variable = fub14_next_eight_year }
+                        current_year >= var:fub14_next_eight_year
+                    }
+                }
+            }
+        }
+        # Missing interval on a 0.5.0 save implicitly means four years.
+    }
+    effect = { fub14_run_culling_pass = yes }
+}
+fub14_character_culling_two_years = {
+    trigger = {
+        trigger_if = {
+            limit = { has_global_variable = fub14_cull_interval }
+            global_var:fub14_cull_interval = 2
+        }
+        trigger_else = { always = no }
+        fub14_can_run_culling = yes
+    }
+    effect = { fub14_run_culling_pass = yes }
+}
+fub14_character_culling_one_year = {
+    trigger = {
+        trigger_if = {
+            limit = { has_global_variable = fub14_cull_interval }
+            global_var:fub14_cull_interval = 1
+        }
+        trigger_else = { always = no }
+        fub14_can_run_culling = yes
+    }
+    effect = { fub14_run_culling_pass = yes }
 }

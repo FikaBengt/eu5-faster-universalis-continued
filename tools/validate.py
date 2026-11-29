@@ -44,6 +44,20 @@ for p in ROOT.joinpath('in_game/gui').rglob('*.gui'):
     s=read(p)
     for key in re.findall(r"GetScriptedGui\('([^']+)'\)",s): check(key in sgui_names,f'{p.name}: missing scripted GUI {key}')
     for key in re.findall(r'\b(?:text|title)\s*=\s*"(fub14_\w+)"',s): check(key in loc_keys,f'{p.name}: missing localization {key}')
+# Check mod-owned scripted calls and pulse hooks (does not validate engine semantics).
+common=list((ROOT/'in_game/common').rglob('*.txt'))
+all_defs=set()
+for p in common:
+    all_defs.update(re.findall(r'^\s*(fub14_\w+)\s*=\s*\{',read(p),re.M))
+for p in common:
+    t=scan(read(p))
+    for key in re.findall(r'\b(fub14_\w+)\s*=\s*(?:yes|no)\b',t):
+        check(key in all_defs,f'{p.name}: undefined scripted call {key}')
+    for block in re.findall(r'\bon_actions\s*=\s*\{([^{}]*)\}',t):
+        for key in re.findall(r'\bfub14_\w+\b',block):
+            check(key in all_defs,f'{p.name}: undefined on-action {key}')
+loc_list=re.findall(r'^\s+(fub14_\w+):',loc,re.M)
+check(len(loc_list)==len(set(loc_list)),'Duplicate FU localization keys')
 widgets=read(ROOT/'in_game/gui/scripted_widgets/fub14_widgets.txt')
 for line in widgets.splitlines():
     if not line.strip() or line.lstrip().startswith('#'): continue

@@ -6,14 +6,15 @@
     resizable = no
     parentanchor = center
     widgetanchor = center
-    size = { 540 440 }
-    position = { 0 -60 }
+    size = { 540 590 }
+    position = { 0 -20 }
     movable = yes
     using = bg_window_default_alt
     datacontext = "[GetPlayer]"
     visible = "[And(And3(Country.IsValid, Not(IsLobbyOpen), Not(GameIsMultiplayer)), GetVariableSystem.HasValue('fub14_window_open', '1'))]"
     vbox = {
         using = window_margin_alt
+        ignoreinvisible = yes
         spacing = 8
         window_header_alt = {
             blockoverride "header_text" { text = "fub14_title" }
@@ -47,6 +48,47 @@
     
 }
         }
+        button_regular = {
+            size = { 480 34 }
+            text = "fub14_interval_value"
+            onclick = "[GetScriptedGui('fub14_cycle_interval').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+        }
+        hbox = {
+            spacing = 8
+            vbox = {
+                ignoreinvisible = yes
+        button_regular = {
+            size = { 235 34 }
+            text = "fub14_protect_player_on"
+            onclick = "[GetScriptedGui('fub14_toggle_protect_player').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+            visible = "[GetScriptedGui('fub14_protect_player_is_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+        }
+        button_regular = {
+            size = { 235 34 }
+            text = "fub14_protect_player_off"
+            onclick = "[GetScriptedGui('fub14_toggle_protect_player').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+            visible = "[Not(GetScriptedGui('fub14_protect_player_is_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+        }
+            }
+            vbox = {
+                ignoreinvisible = yes
+        button_regular = {
+            size = { 235 34 }
+            text = "fub14_protect_dynasty_on"
+            onclick = "[GetScriptedGui('fub14_toggle_protect_dynasty').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+            visible = "[GetScriptedGui('fub14_protect_dynasty_is_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+        }
+        button_regular = {
+            size = { 235 34 }
+            text = "fub14_protect_dynasty_off"
+            onclick = "[GetScriptedGui('fub14_toggle_protect_dynasty').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+            visible = "[Not(GetScriptedGui('fub14_protect_dynasty_is_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+        }
+            }
+        }
+        text_single = { size = { 480 25 } text = "fub14_stats_total" align = center fontsize = 15 }
+        text_single = { size = { 480 25 } text = "fub14_stats_year" align = center fontsize = 14 visible = "[GetScriptedGui('fub14_stats_started').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+        text_single = { size = { 480 25 } text = "fub14_stats_waiting" align = center fontsize = 14 visible = "[Not(GetScriptedGui('fub14_stats_started').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" }
         text_multi = { size = { 480 60 } text = "fub14_europe_info" fontsize = 14 }
         button_regular = {
     size = { 480 35 }

@@ -22,3 +22,15 @@ Compare vanilla, Balanced defaults, Balanced + culling, Balanced + Europe mode a
 | 1337 | Balanced | | | | | |
 
 Keep raw logs local; redact personal paths and identifiers before sharing excerpts.
+
+## 0.6.0 focused smoke test
+
+Use a disposable copy of a 0.5.0 campaign. The previous release was reported to run for roughly 60 years with a save/reload, but that does not validate these changes.
+
+- Open FU: existing limit and culling state persist; interval defaults to 4, extra protections off, statistics initially zero/no pass.
+- Cycle interval: 4 → 8 → 1 → 2 → 4. Toggle both protections. Save/exit/reload and verify all settings.
+- Select 1 year and enable culling on a test save; set a low limit (e.g. 10) to force targets. Run through a full year and check that counts advance and protected characters survive. Test with culling disabled as a control.
+- Check the player protection by enabling it before a pulse; the human country should not be processed. Dynasty protection should preserve the current ruler's dynastic characters in each country. The limit is a target, not a hard cap.
+- Test 2/4/8-year timing on separate saves, including switching intervals mid-year; 8-year mode checks the native four-year pulse and requires eight elapsed calendar years since a recorded pass. First eligible pass after upgrading may occur sooner because older releases stored no timing history.
+- Check counts across a calendar-year boundary and save/reload. Counts record selected kill targets, not engine-confirmed deaths; do not compare a partial year to a full global cycle.
+- Verify no new errors referring to fub14, global variables, pulse triggers, dynasty scope or GUI. Also check alert open/close, Europe-centric guard and vanilla urban rights.
